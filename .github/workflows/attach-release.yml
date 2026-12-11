@@ -36,6 +36,7 @@ jobs:
           unzip -j bundles/macos-x64.zip -d out
           unzip -j bundles/linux.zip -d out
           cd out
+          for f in *; do mv "$f" "${f// /.}"; done
           sha256sum * > SHA256SUMS.txt
           ls -l
 
