@@ -2,11 +2,11 @@
 
 Download Nhanh Device, the native contributor app for Nhanh. This repository hosts release builds only. The source stays private.
 
-Official page: https://nhanh.whop.site/download
+Official downloads: https://github.com/TUTULEMAN/Nhanh-Device/releases/latest
 
 ## Install
 
-Open the [latest release](https://github.com/TUTULEMAN/Nhanh-Device/releases/latest) and pick the file for your computer:
+Open the latest release and pick the file for your computer:
 
 - Windows 10 or 11, 64-bit: the `x64-setup.exe` installer.
 - macOS 13 or later, Apple silicon: the `aarch64.dmg` disk image.
