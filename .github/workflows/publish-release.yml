@@ -25,7 +25,7 @@ jobs:
       - name: Assemble and verify the installers
         run: python3 .github/scripts/assemble_release.py
 
-      - name: Create or update the release
+      - name: Create or update the release as a draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,10 +39,26 @@ jobs:
             gh release create "$TAG" \
               --repo "$GITHUB_REPOSITORY" \
               --target main \
+              --draft \
               --title "Nhanh Device $TAG" \
               --notes-file release-notes.md
           fi
+
+      - name: Upload every asset into the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$(python3 -c 'import json; print(json.load(open("staging/manifest.json"))["tag"])')"
           gh release upload "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Publish the release after the assets are uploaded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$(python3 -c 'import json; print(json.load(open("staging/manifest.json"))["tag"])')"
+          if [ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = "true" ]; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          fi
 
       - name: Remove the staging branch
         env:
